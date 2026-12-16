@@ -45,10 +45,11 @@ export default function Login() {
         {errors.form && <p className="error form-error">{errors.form}</p>}
 
         <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          placeholder="Enter email"
+       <input
+  id="email"
+  name="email"
+  type="email"
+  placeholder="Enter email"
           className={errors.email ? "input-error" : ""}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -57,10 +58,11 @@ export default function Login() {
 
         <label htmlFor="password">Password</label>
         <div className="password-wrap">
-          <input
-            id="password"
-            type={showPassword ? "text" : "password"}
-            placeholder="Enter password"
+         <input
+  id="password"
+  name="password"
+  type={showPassword ? "text" : "password"}
+  placeholder="Enter password"
             className={errors.password ? "input-error" : ""}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
