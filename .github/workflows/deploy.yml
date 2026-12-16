@@ -18,11 +18,11 @@ concurrency:
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
@@ -32,18 +32,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install Dependencies
+        working-directory: ./src
         run: npm ci
 
       - name: Build React App
+        working-directory: ./src
         run: npm run build
 
       - name: Upload Build
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./src/dist
 
       - name: Deploy to GitHub Pages
         id: deployment
