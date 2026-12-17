@@ -1,5 +1,4 @@
-
-name: Deploy React App
+﻿name: Deploy React App
 
 on:
   push:
@@ -31,20 +30,19 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
 
       - name: Install Dependencies
-        working-directory: ./src
         run: npm ci
 
       - name: Build React App
-        working-directory: ./src
         run: npm run build
 
       - name: Upload Build
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./src/dist
+          path: ./dist
 
       - name: Deploy to GitHub Pages
         id: deployment
